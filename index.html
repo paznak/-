@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>שלומי בפיתה | הזמנה אונליין</title>
+  <meta name="description" content="הזמן פלאפל, סביח ופלאפל סביח משלומי בפיתה. משלוח ואיסוף עצמי." />
+  <!-- OG Tags for WhatsApp / Facebook sharing -->
+  <meta property="og:title" content="שלומי בפיתה | הזמנה אונליין" />
+  <meta property="og:description" content="פלאפל וסביח ביתי — הזמן אונליין עם משלוח או איסוף עצמי מנתיבות" />
+  <meta property="og:image" content="images/falafel.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <button class="icon-btn" id="cart-btn" onclick="openCart()">
+        <span class="cart-icon">🛍️</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+      <h1 class="app-title">שלומי בפיתה</h1>
+      <div class="header-logo">
+        <img src="images/logo.png" alt="שלומי בפיתה" class="header-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <div class="logo-circle" style="display:none;">🧆</div>
+      </div>
+    </header>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+      <a class="info-bar-item" href="https://maps.google.com/?q=יוסף+סמלו+72+נתיבות" target="_blank" rel="noopener">
+        <span>📍</span><span>יוסף סמלו 72, נתיבות</span>
+      </a>
+      <div class="info-bar-divider"></div>
+      <div class="info-bar-item">
+        <span>🕙</span><span>א–ה&nbsp;10:00–18:00</span>
+      </div>
+      <div class="info-bar-divider"></div>
+      <a class="info-bar-item" href="tel:+972545506249">
+        <span>📞</span><span>054-550-6249</span>
+      </a>
+      <div class="info-bar-divider"></div>
+      <a class="info-bar-item social-icon-link" href="https://www.instagram.com/shlomi_bepita/" target="_blank" rel="noopener" aria-label="אינסטגרם">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+      </a>
+      <a class="info-bar-item social-icon-link" href="https://www.facebook.com/shlomi.bepita/" target="_blank" rel="noopener" aria-label="פייסבוק">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="4" ry="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15 8h-2a1 1 0 00-1 1v2h3l-.5 3H12v6H9v-6H7v-3h2V9a4 4 0 014-4h2v3z" fill="currentColor"/></svg>
+      </a>
+    </div>
+
+    <!-- Closed Banner (shown via JS when store is closed) -->
+    <div class="closed-banner" id="closed-banner" style="display:none;">
+      <span class="closed-banner-icon">🔴</span>
+      <div class="closed-banner-text">
+        <strong>סגור כרגע</strong>
+        <span>שעות פעילות: א–ה 10:00–18:00</span>
+      </div>
+    </div>
+
+    <!-- Content Area - single scrollable page -->
+    <div class="content-area" id="content-area">
+
+      <!-- MAIN DISHES SECTION -->
+      <div class="section-header" style="text-align:right;">מנות עיקריות</div>
+      <div class="product-list">
+
+        <!-- פלאפל -->
+        <div class="product-card" onclick="openProductWizard('falafel')">
+          <div class="product-img-wrap">
+            <img src="images/falafel.png" alt="פלאפל" class="product-img" />
+          </div>
+          <div class="product-info">
+            <div class="product-actions">
+              <button class="add-btn-round" onclick="event.stopPropagation(); openProductWizard('falafel')">+</button>
+              <span class="product-price">&#x20AA;23.00</span>
+            </div>
+            <h3 class="product-name">פלאפל</h3>
+          </div>
+        </div>
+
+        <!-- סביח -->
+        <div class="product-card" onclick="openProductWizard('sabich')">
+          <div class="product-img-wrap">
+            <img src="images/sabich.png" alt="סביח" class="product-img" />
+          </div>
+          <div class="product-info">
+            <div class="product-actions">
+              <button class="add-btn-round" onclick="event.stopPropagation(); openProductWizard('sabich')">+</button>
+              <span class="product-price">&#x20AA;23.00</span>
+            </div>
+            <h3 class="product-name">סביח</h3>
+          </div>
+        </div>
+
+        <!-- פלאפל סביח -->
+        <div class="product-card" onclick="openProductWizard('falafel-sabich')">
+          <div class="product-img-wrap">
+            <img src="images/falafel-sabich.png" alt="פלאפל סביח" class="product-img" />
+          </div>
+          <div class="product-info">
+            <div class="product-actions">
+              <button class="add-btn-round" onclick="event.stopPropagation(); openProductWizard('falafel-sabich')">+</button>
+              <span class="product-price">&#x20AA;25.00</span>
+            </div>
+            <h3 class="product-name">פלאפל סביח</h3>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EXTRAS SECTION -->
+      <div class="section-header" style="text-align:right;">תוספות</div>
+      <div class="simple-list" id="extras-list"></div>
+
+      <!-- DRINKS SECTION -->
+      <div class="section-header" style="text-align:right;">שתייה</div>
+      <div class="simple-list" id="drinks-list"></div>
+
+      <!-- SOCIAL FOOTER -->
+      <div class="social-footer">
+        <img src="images/logo.png" alt="שלומי בפיתה" class="social-footer-logo" onerror="this.style.display='none'" />
+        <p class="social-footer-tagline">הפלאפלייה הכי מיוחדת בנתיבות! 🥙</p>
+        <div class="social-footer-links">
+          <a href="https://www.instagram.com/shlomi_bepita/" target="_blank" rel="noopener" class="social-btn instagram-btn" id="instagram-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="white" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="white" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="white"/></svg>
+            <span>אינסטגרם</span>
+          </a>
+          <a href="https://www.facebook.com/shlomi.bepita/" target="_blank" rel="noopener" class="social-btn facebook-btn" id="facebook-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="4" ry="4" stroke="white" stroke-width="2" fill="none"/><path d="M15 8h-2a1 1 0 00-1 1v2h3l-.5 3H12v6H9v-6H7v-3h2V9a4 4 0 014-4h2v3z" fill="white"/></svg>
+            <span>פייסבוק</span>
+          </a>
+        </div>
+        <p class="social-footer-copy">© 2025 שלומי בפיתה — נתיבות</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WIZARD MODAL -->
+  <div class="modal-overlay" id="wizard-modal" style="display:none;">
+    <div class="wizard-sheet" id="wizard-sheet">
+      <!-- Product Hero Image -->
+      <div class="wizard-hero" id="wizard-hero">
+        <img id="wizard-hero-img" src="" alt="" />
+      </div>
+
+      <!-- Product Header -->
+      <div class="wizard-product-header">
+        <button class="favorite-btn">☆</button>
+        <h2 class="wizard-product-name" id="wizard-product-name">פלאפל</h2>
+      </div>
+
+      <!-- Stepper -->
+      <div class="stepper" id="stepper"></div>
+
+      <!-- Step Content -->
+      <div class="step-content" id="step-content"></div>
+
+      <!-- Bottom Bar -->
+      <div class="wizard-bottom-bar">
+        <div class="wizard-price-info">
+          <span class="wizard-price" id="wizard-price">₪23.00</span>
+          <span class="wizard-product-label" id="wizard-product-label">פלאפל</span>
+        </div>
+        <div class="wizard-actions" id="wizard-actions">
+          <button class="btn-outline" onclick="wizardBack()" id="btn-back">חזור</button>
+          <button class="btn-primary" onclick="wizardNext()" id="btn-next">הבא</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART MODAL -->
+  <div class="modal-overlay" id="cart-modal" style="display:none;" onclick="closeCart()">
+    <div class="cart-sheet" onclick="event.stopPropagation()">
+
+      <!-- Header -->
+      <div class="cart-header">
+        <button class="close-btn" id="cart-back-btn" onclick="checkoutBack()" style="display:none;">&#8592;</button>
+        <button class="close-btn" id="cart-close-btn" onclick="closeCart()">✕</button>
+        <h2 id="cart-title">הסל שלי</h2>
+      </div>
+
+      <!-- Progress Bar (steps 1-4) -->
+      <div class="checkout-progress" id="checkout-progress" style="display:none;">
+        <div class="progress-step" id="prog-1"><div class="prog-dot">1</div><span>משלוח</span></div>
+        <div class="progress-line" id="pline-1"></div>
+        <div class="progress-step" id="prog-2"><div class="prog-dot">2</div><span>פרטים</span></div>
+        <div class="progress-line" id="pline-2"></div>
+        <div class="progress-step" id="prog-3"><div class="prog-dot">3</div><span>תשלום</span></div>
+        <div class="progress-line" id="pline-3"></div>
+        <div class="progress-step" id="prog-4"><div class="prog-dot">4</div><span>סיכום</span></div>
+      </div>
+
+      <!-- VIEW 0: CART ITEMS -->
+      <div id="cart-view-0" class="cart-view" style="display:flex;">
+        <div class="cart-body" id="cart-body"><!-- injected --></div>
+        <div class="cart-footer">
+          <button class="btn-checkout" id="btn-go-checkout" onclick="startCheckout()">המשך לתשלום</button>
+        </div>
+      </div>
+
+      <!-- VIEW 1: DELIVERY METHOD -->
+      <div id="cart-view-1" class="cart-view" style="display:none;">
+        <div class="cart-checkout-body">
+          <div class="checkout-section">
+            <h3>אופן קבלת ההזמנה</h3>
+            <div class="delivery-options">
+              <label class="delivery-option" id="lbl-pickup">
+                <input type="radio" name="delivery" value="pickup" checked onchange="updateDelivery()" />
+                <div class="delivery-card"><span class="delivery-icon">🏪</span><span class="delivery-text">איסוף עצמי</span><span class="delivery-price">חינם</span></div>
+              </label>
+              <label class="delivery-option" id="lbl-delivery">
+                <input type="radio" name="delivery" value="delivery" onchange="updateDelivery()" />
+                <div class="delivery-card"><span class="delivery-icon">🛵</span><span class="delivery-text">משלוח</span><span class="delivery-price">+₪15</span></div>
+              </label>
+            </div>
+            <div id="delivery-fields" style="display:none; flex-direction:column; gap:10px; margin-top:14px;">
+              <input type="text" id="cust-address" class="checkout-input" placeholder="כתובת מלאה (רחוב ומספר) *" />
+              <div style="display:flex; gap:10px;">
+                <input type="text" id="cust-apt" class="checkout-input" placeholder="דירה" />
+                <input type="text" id="cust-floor" class="checkout-input" placeholder="קומה" />
+              </div>
+              <textarea id="cust-instructions" class="checkout-input" placeholder="הוראות מיוחדות למשלוח..." rows="2" style="resize:none;"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="cart-footer">
+          <button class="btn-checkout" onclick="checkoutNext()">הבא ›</button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: CUSTOMER DETAILS -->
+      <div id="cart-view-2" class="cart-view" style="display:none;">
+        <div class="cart-checkout-body">
+          <div class="checkout-section">
+              <h3>הפרטים שלך</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <input type="text" id="cust-name" class="checkout-input" placeholder="שם מלא *" required />
+                <input type="tel" id="cust-phone" class="checkout-input" placeholder="מספר טלפון *" required />
+                <input type="email" id="cust-email" class="checkout-input" placeholder="אימייל (לקבלת אישור הזמנה) *" required />
+              </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+          <button class="btn-checkout" onclick="checkoutNext()">הבא ›</button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: PAYMENT METHOD -->
+      <div id="cart-view-3" class="cart-view" style="display:none;">
+        <div class="cart-checkout-body">
+          <div class="checkout-section">
+            <h3>אמצעי תשלום</h3>
+            <div class="payment-options">
+
+              <!-- מזומן -->
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cash" checked />
+                <div class="payment-card" id="pay-cash">
+                  <span class="payment-emoji">💵</span>
+                  <span class="payment-label">מזומן</span>
+                  <span class="payment-sub">בעת קבלה</span>
+                </div>
+              </label>
+
+              <!-- Bit (disabled) -->
+              <label class="payment-option payment-disabled">
+                <input type="radio" name="payment" value="bit" disabled />
+                <div class="payment-card" id="pay-bit">
+                  <div class="bit-logo">bit</div>
+                  <span class="payment-label">Bit</span>
+                  <span class="payment-sub coming-soon">בקרוב</span>
+                </div>
+              </label>
+
+              <!-- Paybox (disabled) -->
+              <label class="payment-option payment-disabled">
+                <input type="radio" name="payment" value="paybox" disabled />
+                <div class="payment-card" id="pay-paybox">
+                  <div class="paybox-logo">paybox</div>
+                  <span class="payment-label">Paybox</span>
+                  <span class="payment-sub coming-soon">בקרוב</span>
+                </div>
+              </label>
+
+            </div>
+          </div>
+        </div>
+        <div class="cart-footer">
+          <button class="btn-checkout" onclick="checkoutNext()">הבא ›</button>
+        </div>
+      </div>
+
+      <!-- VIEW 4: ORDER SUMMARY -->
+      <div id="cart-view-4" class="cart-view" style="display:none;">
+        <div class="cart-checkout-body" id="summary-view-body"><!-- injected --></div>
+        <div class="cart-footer">
+          <div class="cart-total-row" style="margin-bottom:12px;">
+            <span class="cart-total-label">סה"כ לתשלום:</span>
+            <span class="cart-total-amount" id="cart-total">₪0.00</span>
+          </div>
+          <button class="btn-checkout" onclick="finalizeCheckout()">אישור הזמנה 🧆</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOATING CART WIDGET -->
+  <button class="floating-cart" id="floating-cart" onclick="openCart()">
+    <span class="floating-cart-icon">🛍️</span>
+    <span class="floating-cart-text">צפה בהזמנה</span>
+    <div style="width: 1px; height: 16px; background: rgba(255,255,255,0.4); margin: 0 4px;"></div>
+    <span class="floating-cart-total" id="floating-cart-total">₪0.00</span>
+  </button>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="success-modal" style="display:none;">
+    <div class="success-sheet">
+      <div class="success-icon">✅</div>
+      <h2>ההזמנה התקבלה!</h2>
+      <div class="success-order-badge">
+        <span class="success-order-label">מספר הזמנה</span>
+        <span class="success-order-num" id="success-order-number">#SB0000</span>
+      </div>
+      <p>תודה שהזמנת משלומי בפיתה 🧆</p>
+      <p class="success-eta">ההזמנה שלך בהכנה, עוד כ-20-30 דקות</p>
+      <button class="btn-primary" onclick="closeSuccess()">הזמנה חדשה</button>
+    </div>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // ===== EMAILJS CONFIG =====
+    // Replace these with your actual EmailJS credentials:
+    const EMAILJS_PUBLIC_KEY            = 'z8ooyaMYJTpB9GMZ9';
+    const EMAILJS_SERVICE_ID            = 'service_mzg7j8j';
+    const EMAILJS_TEMPLATE_ID           = 'template_6ivo92q';  // Business owner notification
+    const EMAILJS_CUSTOMER_TEMPLATE_ID  = 'template_dn93mv6';  // Customer confirmation
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
